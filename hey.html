@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D Proposal For Kritika ❤️</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+color:white;
+font-family:sans-serif;
+text-align:center;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+h1{
+font-size:50px;
+margin-bottom:20px;
+animation:glow 2s infinite alternate;
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{
+background:#ff4e50;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff4e50;
+position:absolute;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px pink;}
+}
+
+/* 3D HEART */
+.heart{
+position:absolute;
+top:30%;
+left:50%;
+transform-style:preserve-3d;
+animation:rotate 8s linear infinite;
+}
+
+.heart span{
+position:absolute;
+width:100px;
+height:100px;
+background:red;
+transform:rotateY(calc(var(--i)*45deg)) translateZ(50px);
+border-radius:50%;
+opacity:0.8;
+}
+
+@keyframes rotate{
+from{transform:rotateX(0deg) rotateY(0deg);}
+to{transform:rotateX(360deg) rotateY(360deg);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="heart">
+<span style="--i:0"></span>
+<span style="--i:1"></span>
+<span style="--i:2"></span>
+<span style="--i:3"></span>
+<span style="--i:4"></span>
+<span style="--i:5"></span>
+<span style="--i:6"></span>
+<span style="--i:7"></span>
+</div>
+
+<div class="container">
+<h1>Kritika ❤️</h1>
+<p>I Love You More Than Anything 💖</p>
+<button id="yes" onclick="love()">YES 💍</button>
+<button id="no">NO 😏</button>
+</div>
+
+<audio autoplay loop>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// STAR BACKGROUND
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<200;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+radius:Math.random()*2
+});
+}
+
+function drawStars(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.radius,0,2*Math.PI);
+ctx.fill();
+});
+requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// NO BUTTON RUN
+const no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+no.style.top=Math.random()*80+"vh";
+no.style.left=Math.random()*80+"vw";
+});
+
+// YES BUTTON
+function love(){
+alert("Forever Yours Kritika 💍❤️");
+confetti();
+}
+
+// CONFETTI EFFECT
+function confetti(){
+for(let i=0;i<200;i++){
+let div=document.createElement("div");
+div.style.position="absolute";
+div.style.width="5px";
+div.style.height="5px";
+div.style.background="pink";
+div.style.top=Math.random()*window.innerHeight+"px";
+div.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(div);
+setTimeout(()=>div.remove(),2000);
+}
+}
+</script>
+
+</body>
+</html>
